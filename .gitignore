@@ -9,3 +9,4 @@ __pycache__/
 !app/docs/img/*.png
 resources/
 !site/**
+.wrangler/
