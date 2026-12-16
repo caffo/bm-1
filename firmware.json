@@ -4,7 +4,7 @@
   "name": "BM-1",
   "author": "Rodrigo Caffo",
   "license": "MPL-2.0",
-  "tagline": "Generative & Hybrid Black Metal Machine for the M-VAVE FM-1",
+  "tagline": "Black Metal on the FM-1",
   "description": "BM-1 turns the M-VAVE FM-1 into a generative and hybrid Black Metal machine spanning six subgenres: Raw 2nd Wave, Cosmic Astral, Symphonic, Blackgaze, Hellenic 90s Black Metal, and Depressive Suicidal Black Metal. Dual stereo tremolo guitars, dark organ/choir/piano synths, fuzz bass, blast/d-beat/tribal/doom drums, howling wind, a singer for each preset, dynamic song sections, and a KVLT lo-fi degrader.",
   "tags": ["generative", "synth", "groovebox", "arranger", "fm"],
   "install": "https://bm-1.caffo.cc/install/",
@@ -16,5 +16,5 @@
     "flash": ["856014", "B36014"],
     "features": ["usb-audio-in", "screen-reader"]
   },
-  "credits": "Forked from AMB-1 by Charles Vestal. Built on fm1-base and felucca-bsp, from Felucca by Leo Kuroshita (Hugelton Instruments)."
+  "credits": "Forked from AMB-1 by Charles Vestal. Built on fm1-base and felucca-bsp, from Felucca by Leo Kuroshita (Hugelton Instruments). Typeface: Dosage by Michael Alexander (MEK.txt)."
 }

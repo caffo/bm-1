@@ -13,10 +13,10 @@ o2 = ["dsp/bm.c"]              # the DSP engine, at -O2
 font_full = ["L", "M"]         # lowercase m/b/d in big chord names ("Em7", "C#m")
 gen = ["gen_dosage.py {gen}"]  # the screen's fonts in Dosage when its file is on this machine; Barlow otherwise
 # site & metadata
-tagline = "Generative & Hybrid Black Metal Machine for the M-VAVE FM-1"
+tagline = "Black Metal on the FM-1"
 repo = "https://github.com/caffo/bm-1"
 licence = "MPL-2.0"
-credits = "Forked from AMB-1 by Charles Vestal. Built on fm1-base and felucca-bsp, from Felucca by Leo Kuroshita (Hugelton Instruments)."
+credits = "Forked from AMB-1 by Charles Vestal. Built on fm1-base and felucca-bsp, from Felucca by Leo Kuroshita (Hugelton Instruments). Typeface: Dosage by Michael Alexander (MEK.txt)."
 author = "Rodrigo Caffo"
 description = "BM-1 turns the M-VAVE FM-1 into a generative and hybrid Black Metal machine spanning six subgenres: Raw 2nd Wave, Cosmic Astral, Symphonic, Blackgaze, Hellenic 90s Black Metal, and Depressive Suicidal Black Metal. Dual stereo tremolo guitars, dark organ/choir/piano synths, fuzz bass, blast/d-beat/tribal/doom drums, howling wind, a singer for each preset, dynamic song sections, and a KVLT lo-fi degrader."
 tags = ["generative", "synth", "groovebox", "arranger", "fm"]

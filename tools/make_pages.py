@@ -74,6 +74,9 @@ PAGES = {"index.html": (MANUAL, " h1, .site .home { color: var(--hot); }"),
          "install/index.html": (INSTALLER, " h1 { color: var(--accent); } .backup strong { color: var(--bad); }")}
 
 
+BASE_FONTS = "Fonts: Barlow Semi Condensed (SIL OFL 1.1)."     # base/web/installer.html's footer
+
+
 def main(pkg, version, out):
     make_site.read_conf = read_conf
     make_site.page = write_page
@@ -84,12 +87,18 @@ def main(pkg, version, out):
     emu = (ROOT / "app" / "web" / "emu" / "index.html").read_text(encoding="utf-8")
     colours = dict(re.findall(r"--([a-z-]+):\s*(#[0-9a-fA-F]{6})\b", re.search(r":root\s*\{(.*?)\}", emu, re.S).group(1)))
     links = "\n".join(re.findall(r"<link [^>]*fonts\.g[^>]*>", emu))        # the web fonts, as the emulator page loads them
-    body, head = (re.search(rf"^{sel} \{{[^}}]*?font:[^;\"]*(\"[^;]*);", emu, re.M | re.S).group(1) for sel in ("body", "h1"))
-    face = " ".join(re.findall(r"^(?:@font-face|html) \{[^}]*\}", emu, re.M))   # Dosage's file, and no faked bold
-    fonts = f" {face} body {{ font-family: {body}; }} h1, h2, h3 {{ font-family: {head}; }}"
+    body, head, mono = (re.search(rf"^{sel} \{{[^}}]*?font:[^;\"]*(\"[^;]*);", emu, re.M | re.S).group(1)
+                        for sel in ("body", "h1", "kbd"))
+    face = " ".join(re.findall(r"^(?:@font-face|html) \{[^}]*\}", emu, re.M))   # Dosage's files, and no faked bold
+    fonts = (f" {face} body {{ font-family: {body}; }} h1, h2, h3 {{ font-family: {head}; }}"
+             f" code, pre, kbd, textarea {{ font-family: {mono}; }}")
     for page, (names, own) in PAGES.items():
         path = Path(out) / page
         html = path.read_text(encoding="utf-8")
+        if page == "install/index.html":     # fm1.toml's credits name the typeface: Barlow is the one it falls back to
+            if html.count(BASE_FONTS) != 1:
+                raise SystemExit(f"{path}: no '{BASE_FONTS}' (did fm1-base change the installer's footer?)")
+            html = html.replace(BASE_FONTS, "Other fonts: Barlow Semi Condensed (SIL OFL 1.1).")
         if html.count("</head>") != 1:
             raise SystemExit(f"{path}: no single </head> to put the colours before")
         # :root three times, to win over the installer's :root:not([data-theme="light"])

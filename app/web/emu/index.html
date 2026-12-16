@@ -16,10 +16,13 @@
         --panel-lit: #cc1824; --panel-lit-ink: #f0ece8; --panel-lit-white: #cc1824; --panel-lit-black: #a3121c;
         --panel-dim: #4c1016; --panel-dim-white: #521319; --panel-dim-black: #360c10;
         color-scheme: dark; }
-/* Dosage, the screen's typeface, where the site serves its file (it is not in the repository: README, "The screen's
-   typeface"); Barlow elsewhere. It has one weight */
+/* Dosage, the screen's typeface, where the site serves its files (they are not in the repository: README, "The
+   screen's typeface"); Barlow elsewhere. It has one weight; Dosage Mono is for what is typed or pressed */
 @font-face { font-family: "Dosage"; src: url("/fonts/Dosage-Humanist.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Dosage Mono"; src: url("/fonts/Dosage-Mono.woff2") format("woff2"); font-display: swap; }
 html { font-synthesis: none; }
+/* the panel's labels: fm1-base draws them in Barlow (web/fm1panel.js) */
+#panel text { font-family: "Dosage", "Barlow Semi Condensed", "Arial Narrow", Arial, sans-serif; }
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 ::selection { background: var(--accent); color: #f4efe8; }
 input, select, progress { accent-color: var(--accent); }
@@ -98,13 +101,15 @@ a { color: var(--accent); }
 .guide dt { font-weight: 600; color: var(--ink); white-space: nowrap; }
 .guide dd { margin: 0; color: var(--muted); }
 .guide .sub { color: var(--muted); font-size: .9rem; margin: 0 0 .6rem; }
-kbd { font: 600 .85em ui-monospace, Menlo, monospace; background: var(--card); border: 1px solid var(--rule); border-radius: 4px; padding: 0 .3em; color: var(--ink); }
+kbd { font: 400 .85em "Dosage Mono", ui-monospace, Menlo, monospace; background: var(--card); border: 1px solid var(--rule); border-radius: 4px; padding: 0 .3em; color: var(--ink); }
+.credit { color: var(--muted); font-size: .9rem; margin: 1.6rem 0 0; }
+.credit a { color: inherit; }
 </style>
 </head>
 <body>
 <header>
   <h1>BM-1</h1>
-  <p>Generative &amp; Hybrid Black Metal Machine for the M-VAVE FM-1</p>
+  <p>Black Metal on the FM-1</p>
 </header>
 <main>
 <h2 class="sr">The FM-1</h2>
@@ -192,6 +197,7 @@ kbd { font: 600 .85em ui-monospace, Menlo, monospace; background: var(--card); b
 <!-- what the screen says, for the computer's screen reader -->
 <div id="live-p" class="sr" aria-live="polite" aria-atomic="true"></div>
 <div id="live-a" class="sr" aria-live="assertive" aria-atomic="true"></div>
+<p class="credit">Typeface: <a href="https://dosage-font.mektxt.com">Dosage</a> by Michael Alexander (MEK.txt).</p>
 </main>
 
 

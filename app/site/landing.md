@@ -15,5 +15,6 @@ Version {{VERSION}}. Installing is at your own risk. The installer can also put 
 - [Download {{PKG}}](firmware/{{PKG}}): for the command-line installer (see Install in the manual).
 - [Source](https://github.com/caffo/bm-1): MPL-2.0. Forked from AMB-1 by Charles Vestal. Built on fm1-base and
   felucca-bsp, from Felucca by Leo Kuroshita, Hügelton Instruments.
+- Typeface: [Dosage](https://dosage-font.mektxt.com) by Michael Alexander (MEK.txt).
 
 M-VAVE and FM-1 are trademarks of their owners. BM-1 is not affiliated with M-VAVE.

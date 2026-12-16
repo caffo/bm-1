@@ -91,8 +91,8 @@ made from it, out of a public repository, so neither is here. A build on a machi
 the screen in Dosage (`app/gen_dosage.py`). A build without the file draws it in Barlow Semi Condensed,
 which comes with fm1-base: it is the same firmware with other letters. `BM_FONT=barlow ./build.sh` keeps
 Barlow on a machine that has the file. The pictures of the screen in the manual and on the site are
-shots in Dosage, and the site's own text is in Dosage too, from a web font that is served with the
-site and is not in this repository either.
+shots in Dosage, and the site's own text is in Dosage too (Dosage Mono for what is typed or pressed), from
+web fonts that are served with the site and are not in this repository either.
 
 ### The recorded notes
 
@@ -199,4 +199,4 @@ python3 tools/bm_cost.py growth [REF]  # the cost's growth since the pass mark w
 
 ## License
 
-MPL-2.0 — forked from AMB-1 by Charles Vestal, built on `fm1-base` and `felucca-bsp` (from Felucca by Leo Kuroshita, Hügelton Instruments).
+MPL-2.0 — forked from AMB-1 by Charles Vestal, built on `fm1-base` and `felucca-bsp` (from Felucca by Leo Kuroshita, Hügelton Instruments). The typeface, on the screen and on the site, is [Dosage](https://dosage-font.mektxt.com) by Michael Alexander (MEK.txt).
