@@ -120,10 +120,11 @@ A release is built on the maintainer's machine, because it is drawn in Dosage an
 in this repository; GitHub does not build it, so its packages carry no build attestation.
 `tools/release.sh X.Y` runs `./build.sh --release X.Y`, `sh tests/run_tests.sh` and the `.rfm1` build,
 refuses a package that is not in Dosage, and leaves `bm-X.Y.fwsc`, `bm-X.Y-app.bin`, `bm-X.Y.rfm1`,
-`firmware.json` and their `SHA256SUMS` in `app/build/release-X.Y/`. With `--publish` it then tags
-`vX.Y`, pushes the tag and makes the GitHub release from those files. A failing test stops it. A
-version with a suffix (`0.1-beta`) is a prerelease. `tools/publish_pages.sh X.Y` then builds the site
-and pushes it to the `gh-pages` branch.
+`firmware.json` and their `SHA256SUMS` in `app/build/release-X.Y/`. It then builds the site with the
+same package into `site/` (`tools/build_site.sh`: the front page, the manual, the web installer, the
+emulator) and commits it; the site's host serves that directory. A failing test stops it.
+`tools/release.sh X.Y --publish` builds nothing: it pushes the branch, tags `vX.Y` and makes the GitHub
+release from those files. A version with a suffix (`0.1-beta`) is a prerelease.
 
 ### The render load, without an FM-1
 

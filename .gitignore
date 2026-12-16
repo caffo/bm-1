@@ -8,3 +8,4 @@ __pycache__/
 !docs/img/*.png
 !app/docs/img/*.png
 resources/
+!site/**

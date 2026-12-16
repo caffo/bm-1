@@ -11,7 +11,7 @@ The front page and the manual are written by fm1-base's converter (base/tools/ma
 tools/manual_html.patch on it: a list inside a list is a list, and an indented paragraph after a blank line stays in
 its item. The patch is kept here, and the submodule's file is as fm1-base has it.
 
-Publish what this makes (tools/publish_pages.sh). base/tools/publish_site.sh makes the site in fm1-base's own
+tools/build_site.sh builds what this makes into site/. base/tools/publish_site.sh makes the site in fm1-base's own
 colours and fonts."""
 import re
 import shutil

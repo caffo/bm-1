@@ -31,10 +31,10 @@ section, or freeze it.
 
 ## 1. Install
 
-To try BM-1 first, open the [BM-1 emulator](https://caffo.github.io/bm-1/emu/). It runs the same
+To try BM-1 first, open the [BM-1 emulator](https://bm-1.caffo.cc/emu/). It runs the same
 code in your browser, with sound, and you can play it with a mouse, a touch screen or the keyboard.
 
-To install it, open the [web installer](https://caffo.github.io/bm-1/install/) in Chrome or Edge.
+To install it, open the [web installer](https://bm-1.caffo.cc/install/) in Chrome or Edge.
 Connect the FM-1 with a USB data cable and press Install. Don't unplug it while the installer
 writes the firmware. When it's done, the FM-1 restarts into BM-1.
 
