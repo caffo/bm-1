@@ -16,15 +16,19 @@
         --panel-lit: #cc1824; --panel-lit-ink: #f0ece8; --panel-lit-white: #cc1824; --panel-lit-black: #a3121c;
         --panel-dim: #4c1016; --panel-dim-white: #521319; --panel-dim-black: #360c10;
         color-scheme: dark; }
+/* Dosage, the screen's typeface, where the site serves its file (it is not in the repository: README, "The screen's
+   typeface"); Barlow elsewhere. It has one weight */
+@font-face { font-family: "Dosage"; src: url("/fonts/Dosage-Humanist.woff2") format("woff2"); font-display: swap; }
+html { font-synthesis: none; }
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 ::selection { background: var(--accent); color: #f4efe8; }
 input, select, progress { accent-color: var(--accent); }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 body { background: var(--ground); color: var(--ink); margin: 0; padding-inline: 16px; padding-block: 28px 48px;
-       font: 400 16px/1.55 "Barlow", "Helvetica Neue", Arial, sans-serif; }
+       font: 400 16px/1.55 "Dosage", "Barlow", "Helvetica Neue", Arial, sans-serif; }
 main, body > header { max-width: 1040px; margin: 0 auto; }
 header { display: flex; flex-wrap: wrap; align-items: baseline; gap: .4rem 1.2rem; margin: 0 auto 1rem; }
-h1 { font: 700 2rem/1.1 "Barlow Semi Condensed", "Barlow", sans-serif; margin: 0; letter-spacing: .04em; color: var(--accent); }
+h1 { font: 700 2rem/1.1 "Dosage", "Barlow Semi Condensed", "Barlow", sans-serif; margin: 0; letter-spacing: .04em; color: var(--accent); }
 header p { margin: 0; color: var(--muted); }
 header nav { margin-left: auto; display: flex; gap: 1rem; }
 a { color: var(--accent); }
@@ -54,7 +58,7 @@ a { color: var(--accent); }
 .latched .btnface, .latched .keyface { stroke: #a8141e !important; stroke-width: 3; }
 .dim .btnface, .dim .keyface { opacity: var(--dimop, 1); }   /* the dim lights at the app's brightness (APP_DIM_LEVELS, plat_dim_ns): the frames' dimOp */
 .start { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(10, 11, 13, .55); border-radius: 4.4% / 6.9%; }
-.start button { font: 600 1.25rem "Barlow Semi Condensed", "Barlow", sans-serif; letter-spacing: .06em; padding: .7em 1.6em;
+.start button { font: 600 1.25rem "Dosage", "Barlow Semi Condensed", "Barlow", sans-serif; letter-spacing: .06em; padding: .7em 1.6em;
                 border-radius: 999px; border: 0; background: #d41c28; color: #eae4d8; cursor: pointer; text-transform: uppercase; }
 .start[hidden] { display: none; }
 .turn { display: none; margin: 0 0 .8rem; color: var(--muted); font-size: .92rem; }
@@ -68,7 +72,7 @@ a { color: var(--accent); }
 #alert:empty { display: none; }
 .speak { margin: 1.4rem 0 0; padding: 1rem 1.2rem; background: var(--card); border: 1px solid var(--rule); border-radius: 14px; }
 .speak summary { cursor: pointer; }
-.speak summary h2 { display: inline; font: 600 1.1rem "Barlow Semi Condensed", "Barlow", sans-serif; margin: 0; }
+.speak summary h2 { display: inline; font: 600 1.1rem "Dosage", "Barlow Semi Condensed", "Barlow", sans-serif; margin: 0; }
 .speak[open] summary { margin: 0 0 .6rem; }
 .bar .keys { display: inline-flex; gap: .4rem; align-items: center; }
 .bar .keys input { width: 1.05rem; height: 1.05rem; accent-color: var(--accent); cursor: pointer; }
@@ -81,14 +85,14 @@ a { color: var(--accent); }
 #said:empty::before { content: "Nothing yet."; color: var(--muted); font-size: 1rem; }
 .speak p.note { color: var(--muted); margin: .4rem 0 0; font-size: .92rem; }
 .bar .cpu { font-variant-numeric: tabular-nums; }
-.help h2 { font: 600 1.1rem "Barlow Semi Condensed", "Barlow", sans-serif; margin: 0 0 .3rem; }
+.help h2 { font: 600 1.1rem "Dosage", "Barlow Semi Condensed", "Barlow", sans-serif; margin: 0 0 .3rem; }
 .help { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1rem 2rem; margin: 1.6rem 0 0; }
-.help h2 { font: 600 1.1rem "Barlow Semi Condensed", "Barlow", sans-serif; margin: 0 0 .3rem; }
+.help h2 { font: 600 1.1rem "Dosage", "Barlow Semi Condensed", "Barlow", sans-serif; margin: 0 0 .3rem; }
 .help p, .help ul { margin: 0; max-width: 60ch; }
 .help ul { padding-left: 1.1rem; }
 .guide { margin: 1.8rem 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; }
 .guide .box { background: var(--card); border: 1px solid var(--rule); border-top: 2px solid #5a151c; border-radius: 10px; padding: 1rem 1.2rem; }
-.guide h2 { font: 700 1rem/1.2 "Barlow Semi Condensed", sans-serif; text-transform: uppercase; letter-spacing: .08em; color: var(--accent); margin: 0 0 .6rem; }
+.guide h2 { font: 700 1rem/1.2 "Dosage", "Barlow Semi Condensed", sans-serif; text-transform: uppercase; letter-spacing: .08em; color: var(--accent); margin: 0 0 .6rem; }
 .guide h2 .sigil { margin-right: .32em; font-weight: 400; }
 .guide dl { display: grid; grid-template-columns: auto 1fr; gap: .35rem .9rem; margin: 0; font-size: .92rem; }
 .guide dt { font-weight: 600; color: var(--ink); white-space: nowrap; }

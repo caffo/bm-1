@@ -85,7 +85,8 @@ def main(pkg, version, out):
     colours = dict(re.findall(r"--([a-z-]+):\s*(#[0-9a-fA-F]{6})\b", re.search(r":root\s*\{(.*?)\}", emu, re.S).group(1)))
     links = "\n".join(re.findall(r"<link [^>]*fonts\.g[^>]*>", emu))        # the web fonts, as the emulator page loads them
     body, head = (re.search(rf"^{sel} \{{[^}}]*?font:[^;\"]*(\"[^;]*);", emu, re.M | re.S).group(1) for sel in ("body", "h1"))
-    fonts = f" body {{ font-family: {body}; }} h1, h2, h3 {{ font-family: {head}; }}"
+    face = " ".join(re.findall(r"^(?:@font-face|html) \{[^}]*\}", emu, re.M))   # Dosage's file, and no faked bold
+    fonts = f" {face} body {{ font-family: {body}; }} h1, h2, h3 {{ font-family: {head}; }}"
     for page, (names, own) in PAGES.items():
         path = Path(out) / page
         html = path.read_text(encoding="utf-8")

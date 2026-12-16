@@ -10,3 +10,4 @@ __pycache__/
 resources/
 !site/**
 .wrangler/
+site/fonts/Dosage*

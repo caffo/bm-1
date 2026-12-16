@@ -91,7 +91,8 @@ made from it, out of a public repository, so neither is here. A build on a machi
 the screen in Dosage (`app/gen_dosage.py`). A build without the file draws it in Barlow Semi Condensed,
 which comes with fm1-base: it is the same firmware with other letters. `BM_FONT=barlow ./build.sh` keeps
 Barlow on a machine that has the file. The pictures of the screen in the manual and on the site are
-shots in Dosage.
+shots in Dosage, and the site's own text is in Dosage too, from a web font that is served with the
+site and is not in this repository either.
 
 ### The recorded notes
 
@@ -125,8 +126,9 @@ same package into `site/` (`tools/build_site.sh`: the front page, the manual, th
 emulator) and commits it. A failing test stops it. `tools/release.sh X.Y --publish` builds nothing: it
 pushes the branch, tags the commit the files were built at as `vX.Y` and makes the GitHub release from
 them. A version with a suffix (`0.1-beta`) is a prerelease. The site is a Cloudflare Worker of static
-files at [bm-1.caffo.cc](https://bm-1.caffo.cc/): `npx wrangler deploy` publishes `site/`
-(`wrangler.jsonc`).
+files at [bm-1.caffo.cc](https://bm-1.caffo.cc/) (`wrangler.jsonc`): `tools/deploy_site.sh` publishes
+`site/`, with Dosage's web font copied in beside it from the maintainer's machine. The pages name
+Dosage first and Barlow after it, so a copy of the site without the font's file is in Barlow.
 
 ### The render load, without an FM-1
 
