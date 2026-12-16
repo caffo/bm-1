@@ -1,0 +1,8 @@
+// The site (site/, built by tools/release.sh) as a Cloudflare Worker of static files at bm-1.caffo.cc:
+// npx wrangler deploy
+{
+  "name": "bm-1",
+  "compatibility_date": "2026-06-01",
+  "assets": { "directory": "./site" },
+  "routes": [{ "pattern": "bm-1.caffo.cc", "custom_domain": true }]
+}

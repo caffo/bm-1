@@ -15,12 +15,14 @@ V="${1:?usage: tools/release.sh VERSION [--publish]}"
 OUT="app/build/release-$V"
 [ -z "$(git status --porcelain)" ] || { echo "release.sh: the tree has changes, commit them first"; exit 1; }
 if [ "${2:-}" = --publish ]; then
-    [ "$(cat "$OUT/commit" 2>/dev/null)" = "$(git rev-parse HEAD)" ] ||
-        { echo "release.sh: $OUT was not built at this commit: run tools/release.sh $V first"; exit 1; }
+    # the tag names the commit the files were built at: later commits may be on top of it
+    BUILT="$(cat "$OUT/commit" 2>/dev/null || true)"
+    { [ -n "$BUILT" ] && git merge-base --is-ancestor "$BUILT" HEAD; } ||
+        { echo "release.sh: $OUT was not built at a commit of this branch: run tools/release.sh $V first"; exit 1; }
     (cd "$OUT" && shasum -a 256 -c SHA256SUMS)
     case "$V" in *-*) PRE=--prerelease ;; *) PRE= ;; esac
     git push origin HEAD
-    git tag "v$V"
+    git tag "v$V" "$BUILT"
     git push origin "v$V"
     # shellcheck disable=SC2086  # PRE is one option or none
     gh release create "v$V" --verify-tag --title "BM-1 $V" --generate-notes $PRE \

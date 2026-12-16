@@ -122,9 +122,11 @@ in this repository; GitHub does not build it, so its packages carry no build att
 refuses a package that is not in Dosage, and leaves `bm-X.Y.fwsc`, `bm-X.Y-app.bin`, `bm-X.Y.rfm1`,
 `firmware.json` and their `SHA256SUMS` in `app/build/release-X.Y/`. It then builds the site with the
 same package into `site/` (`tools/build_site.sh`: the front page, the manual, the web installer, the
-emulator) and commits it; the site's host serves that directory. A failing test stops it.
-`tools/release.sh X.Y --publish` builds nothing: it pushes the branch, tags `vX.Y` and makes the GitHub
-release from those files. A version with a suffix (`0.1-beta`) is a prerelease.
+emulator) and commits it. A failing test stops it. `tools/release.sh X.Y --publish` builds nothing: it
+pushes the branch, tags the commit the files were built at as `vX.Y` and makes the GitHub release from
+them. A version with a suffix (`0.1-beta`) is a prerelease. The site is a Cloudflare Worker of static
+files at [bm-1.caffo.cc](https://bm-1.caffo.cc/): `npx wrangler deploy` publishes `site/`
+(`wrangler.jsonc`).
 
 ### The render load, without an FM-1
 
