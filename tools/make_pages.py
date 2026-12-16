@@ -91,7 +91,8 @@ def main(pkg, version, out):
                         for sel in ("body", "h1", "kbd"))
     face = " ".join(re.findall(r"^(?:@font-face|html) \{[^}]*\}", emu, re.M))   # Dosage's files, and no faked bold
     fonts = (f" {face} body {{ font-family: {body}; }} h1, h2, h3 {{ font-family: {head}; }}"
-             f" code, pre, kbd, textarea {{ font-family: {mono}; }}")
+             f" code, pre, kbd, textarea {{ font-family: {mono}; }}"
+             " input, input::file-selector-button { font-family: inherit; }")     # the installer's file chooser
     for page, (names, own) in PAGES.items():
         path = Path(out) / page
         html = path.read_text(encoding="utf-8")
