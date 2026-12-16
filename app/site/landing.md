@@ -1,6 +1,6 @@
 # BM-1
 
-BM-1 is a generative and hybrid Black Metal machine for the M-VAVE FM-1. Switch it on and it plays
+BM-1 is Black Metal on the M-VAVE FM-1. Switch it on and it plays
 a song of its own: two tremolo guitars, a dark synth, a fuzz bass, drums, wind and a singer for
 each preset, through a lo-fi tape stage, a tape echo and a plate reverb. Six subgenre presets: Raw,
 Cosmic, Cradle, Gaze, Hellenic and Lover.

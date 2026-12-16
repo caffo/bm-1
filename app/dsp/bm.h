@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: MPL-2.0
  * Copyright (C) 2026 Rodrigo Caffo (forked from AMB-1 by Charles Vestal) */
-/* BM-1 DSP engine: a generative and hybrid Black Metal machine for the M-VAVE FM-1.
+/* BM-1 DSP engine: Black Metal on the M-VAVE FM-1.
  *
  * Six subgenre presets: Raw (2nd Wave), Cosmic (Space/Astral), Cradle (Symphonic),
  * Gaze (Blackgaze), Hellenic (Greek 90s Occult), and Lover (Depressive Suicidal).

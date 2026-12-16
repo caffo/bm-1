@@ -1,6 +1,6 @@
 # BM-1 for the M-VAVE FM-1
 
-**BM-1** is a generative & hybrid Black Metal machine for the M-VAVE FM-1, forked from Charles Vestal's [AMB-1](https://github.com/charlesvestal/fm1-amb) and built on `fm1-base` / `felucca-bsp`.
+**BM-1** is Black Metal on the FM-1: firmware for the M-VAVE FM-1, forked from Charles Vestal's [AMB-1](https://github.com/charlesvestal/fm1-amb) and built on `fm1-base` / `felucca-bsp`.
 
 Switch it on and it unleashes dual stereo tremolo guitars, dark cathedral synths, fuzz bass, blast beats, howling winter wind, a singer for each preset, dynamic song sections (`INTRO`, `VERSE`, `BRIDGE`, `CHORUS`, `DRIFT`, `BLAST`, `BREAK`, `OUTRO`), and a **KVLT** 4-track lo-fi degrader through tape echo and Dattorro cavern plate reverb.
 
