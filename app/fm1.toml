@@ -1,0 +1,25 @@
+# BM-1's build settings (fm1-base's tools/build.py: ./build.sh)
+name = "BM"                    # the build's files: bm.fwsc, bm-X.Y.fwsc, bm_host
+id_prefix = "FM-1_9"           # package identity: dev FM-1_900, releases FM-1_9XXYYZZ
+usb_manufacturer = "BM-1"
+usb_product = "BM-1 FM-1"
+ble = false                    # BM-1 never uses the radio
+usb_audio_in = true            # recordable over USB
+usb_audio_out = false
+audio_ahead = true             # a render up to two blocks long plays whole, for one block (5.8 ms) more latency
+words = "words.tsv"
+include = ["dsp"]
+o2 = ["dsp/bm.c"]              # the DSP engine, at -O2
+font_full = ["L", "M"]         # lowercase m/b/d in big chord names ("Em7", "C#m")
+gen = ["gen_dosage.py {gen}"]  # the screen's fonts in Dosage when its file is on this machine; Barlow otherwise
+# site & metadata
+tagline = "Generative & Hybrid Black Metal Machine for the M-VAVE FM-1"
+repo = "https://github.com/caffo/bm-1"
+licence = "MPL-2.0"
+credits = "Forked from AMB-1 by Charles Vestal. Built on fm1-base and felucca-bsp, from Felucca by Leo Kuroshita (Hugelton Instruments)."
+author = "Rodrigo Caffo"
+description = "BM-1 turns the M-VAVE FM-1 into a generative and hybrid Black Metal machine spanning six subgenres: Raw 2nd Wave, Cosmic Astral, Symphonic, Blackgaze, Hellenic 90s Black Metal, and Depressive Suicidal Black Metal. Dual stereo tremolo guitars, dark organ/choir/piano synths, fuzz bass, blast/d-beat/tribal/doom drums, howling wind, a singer for each preset, dynamic song sections, and a KVLT lo-fi degrader."
+tags = ["generative", "synth", "groovebox", "arranger", "fm"]
+install = "https://caffo.github.io/bm-1/install/"
+site = "https://caffo.github.io/bm-1/"
+screenshot = "docs/img/screen-raw.png"

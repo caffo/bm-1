@@ -1,0 +1,10 @@
+{
+  "what": "A generative black metal machine: switch it on and it plays a song of its own, with two tremolo guitars, a dark synth, a fuzz bass, drums, wind and a singer. Six subgenre presets, from raw second wave to depressive. Steer the song with the knobs and move the band's chords from the keys.",
+  "author": "Rodrigo Caffo",
+  "kinds": ["synth"],
+  "play": "https://caffo.github.io/bm-1/emu/",
+  "cheat": "https://caffo.github.io/bm-1/manual/",
+  "image": "docs/img/screen-raw.png",
+  "color": "#D41C28",
+  "sounds": "licensed: piano notes from the University of Iowa Musical Instrument Samples (free for any use), guitar notes from FreePats FSBS Electric Guitar Clean 1 (CC0 1.0), sung notes from VocalSet (CC BY 4.0)"
+}

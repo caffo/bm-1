@@ -1,0 +1,192 @@
+# The chord keys: a white key moves the whole band to the chord of its degree, from
+# the left F I, G II, A III, B IV, C V, D VI, E VII, and holds it after the key is let go until another white key, or
+# A#3 (key 5, MIDI note 58) gives the song's own harmony back (at first, a whole bar with no key down gave
+# it back). No key plays a note of its own
+master 2400
+spin PRESET 1
+wait 40000
+expect piece 1
+
+# G3 held: it is II, and in Cosmic's C# Phrygian the band holds D, across 13 bars (164 BPM) and the CHORUS's end
+key 2 down
+wait 300
+expect live_pc 2
+expect section 3
+expect chordroot 2
+shot hold.png
+wait 5000
+expect chordroot 2
+wait 5000
+expect section 1
+expect chordroot 2
+wait 5000
+expect chordroot 2
+wait 5000
+expect live_pc 2
+expect chordroot 2
+
+# let go, the band holds the chord through the bar lines after it, until A#3
+key 2 up
+wait 100
+expect live_pc 2
+expect chordroot 2
+shot let-go.png
+wait 5000
+expect live_pc 2
+expect chordroot 2
+tapkey 5
+wait 100
+expect live_pc -1
+shot song-chords.png
+
+# another key takes the chord: D4 is VI, A; pressed again it gives nothing back
+tapkey 9
+wait 300
+expect live_pc 9
+expect chordroot 9
+tapkey 9
+wait 300
+expect live_pc 9
+expect chordroot 9
+wait 3000
+expect live_pc 9
+tapkey 5
+wait 100
+expect live_pc -1
+
+# the last key pressed holds the chord: let go over a key still down, that key's chord comes back (C4 is V, G#;
+# E4 is VII, B)
+key 7 down
+key 11 down
+wait 100
+expect chordroot 11
+key 11 up
+wait 100
+expect live_pc 8
+expect chordroot 8
+key 7 up
+wait 3000
+expect live_pc 8
+tapkey 5
+wait 100
+expect live_pc -1
+
+# a black key moves nothing
+tapkey 1
+wait 300
+expect live_pc -1
+
+# a note on MIDI channel 1 does as the white key of its letter, in any octave, and its note-off or a note-on with
+# velocity 0 lets go as a key does: E4 and E5 are VII, B; D4 is VI, A; note 58 is A#3; F#4, a black key's note,
+# moves nothing
+midi 90 40 64
+wait 300
+expect live_pc 11
+expect chordroot 11
+midi 80 40 00
+midi 90 4C 64
+wait 100
+expect live_pc 11
+midi 90 4C 00
+midi 90 3E 64
+wait 100
+expect live_pc 9
+expect chordroot 9
+midi 80 3E 00
+wait 3000
+expect live_pc 9
+midi 90 3A 64
+wait 100
+expect live_pc -1
+midi 80 3A 00
+midi 90 42 64
+wait 300
+expect live_pc -1
+midi 80 42 00
+
+# a note-off of MIDI's note 0, which no key plays, lets go of nothing: E4 is still down, so a new song (SEL + EDIT)
+# starts on its chord; let go, the next new song starts on the song's own (at first, read as the chord
+# held three seconds on, which a key let go now does too)
+midi 90 40 64
+wait 100
+midi 80 00 00
+midi 90 00 00
+wait 3000
+expect live_pc 11
+press SEL
+wait 50
+tap EDIT
+wait 50
+release SEL
+wait 300
+expect live_pc 11
+midi 80 40 00
+press SEL
+wait 50
+tap EDIT
+wait 50
+release SEL
+wait 300
+expect live_pc -1
+
+# a note whose note-off never comes is let go by all notes off (controller 123) or all sound off (120) on channel 1:
+# its chord stays, and the new song after it starts on the song's own
+midi 90 4C 64
+wait 100
+midi B0 7B 00
+wait 3000
+expect live_pc 11
+press SEL
+wait 50
+tap EDIT
+wait 50
+release SEL
+wait 300
+expect live_pc -1
+midi 90 4C 64
+wait 100
+midi B0 78 00
+wait 3000
+expect live_pc 11
+press SEL
+wait 50
+tap EDIT
+wait 50
+release SEL
+wait 300
+expect live_pc -1
+
+# SEL + a key changes the scale and plays no chord: with D taken out, the held G is still II, now E
+key 2 down
+wait 300
+expect chordroot 2
+press SEL
+wait 50
+tapkey 9
+wait 50
+release SEL
+wait 3000
+expect scale 1449
+expect live_pc 4
+expect chordroot 4
+# and with the root turned up a semitone (D, in the same scale), II is F
+tap GLO
+spin K1 1
+wait 3000
+expect root 2
+expect live_pc 5
+expect chordroot 5
+
+# stopped, the band keeps no chord, and a key pressed while stopped sounds nothing
+tap PLAY
+wait 300
+expect playing 0
+expect live_pc -1
+key 2 up
+wait 30000
+peakreset
+key 7 down
+wait 500
+expect live_pc -1
+expect peak_db_max -50
+key 7 up

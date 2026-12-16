@@ -1,0 +1,82 @@
+# Render 14s audio (WAV) and Gothic UI screenshots for all 6 subgenres. Each preset is switched to while
+# stopped, so each WAV is a new song of its own: a switch while playing is a passage (passage.bm)
+master 2400
+wait 150
+expect playing 1
+expect piece 0
+
+# 0: Raw (2nd Wave)
+wav 01-raw.wav
+wait 14000
+shot 01-raw.png
+wavstop
+expect peak_db_max -0.2
+expect peak_db_min -28
+
+
+# 1: Cosmic (Cosmic / Astral)
+tap PLAY
+turn PRESET 1
+tap PLAY
+expect piece 1
+peakreset
+wav 02-cosmic.wav
+wait 14000
+shot 02-cosmic.png
+wavstop
+expect peak_db_max -0.2
+expect peak_db_min -28
+
+# 2: Cradle (Symphonic BM)
+tap PLAY
+turn PRESET 1
+tap PLAY
+expect piece 2
+peakreset
+wav 03-cradle.wav
+wait 14000
+shot 03-cradle.png
+wavstop
+expect peak_db_max -0.2
+expect peak_db_min -28
+
+# 3: Gaze (Blackgaze)
+tap PLAY
+turn PRESET 1
+tap PLAY
+expect piece 3
+peakreset
+wav 04-gaze.wav
+wait 14000
+shot 04-gaze.png
+wavstop
+expect peak_db_max -0.2
+expect peak_db_min -28
+
+# 4: Hellenic (Greek 90s BM)
+tap PLAY
+turn PRESET 1
+tap PLAY
+expect piece 4
+peakreset
+wav 05-hellenic.wav
+wait 14000
+shot 05-hellenic.png
+wavstop
+expect peak_db_max -0.2
+expect peak_db_min -28
+
+# 5: Lover (Depressive Suicidal BM), and the screen reader says its name
+tap PLAY
+listen
+turn PRESET 1
+said Lover
+tap PLAY
+expect piece 5
+peakreset
+wav 06-dsbm.wav
+wait 14000
+shot 06-dsbm.png
+wavstop
+expect peak_db_max -0.2
+expect peak_db_min -28

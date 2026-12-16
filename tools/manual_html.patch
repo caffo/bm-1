@@ -1,0 +1,45 @@
+--- a/tools/manual_html.py
++++ b/tools/manual_html.py
+@@ -147,6 +147,13 @@
+             f"<figcaption>{inline(caption)}</figcaption></figure>")
+ 
+ 
++def item(lines):
++    """a list item: its text, then, from a list or a blank line in it on, blocks of its own (a list inside the list,
++    a paragraph after it)"""
++    n = next((k for k, t in enumerate(lines) if not t.strip() or re.match(r"(\d+\.|-) ", t)), len(lines))
++    return inline(" ".join(t.strip() for t in lines[:n])) + convert("\n".join(lines[n:]))
++
++
+ def convert(md):
+     lines = md.splitlines()
+     out, i, contents, sections = [], 0, None, {}
+@@ -231,17 +238,22 @@
+             continue
+         elif re.match(r"(\d+\.|-) ", ln):
+             ordered = ln[0].isdigit()
+-            items = []
+-            while i < len(lines) and (re.match(r"(\d+\.|-) ", lines[i]) or (lines[i].startswith("  ") and items)):
+-                if lines[i].startswith("  "):
+-                    items[-1] += " " + lines[i].strip()
++            items = []                                  # an item: its lines, without the marker or its indent
++            while i < len(lines):
++                m = re.match(r"(\d+\.|-) ", lines[i])
++                if m:
++                    items.append([lines[i][m.end():]])
++                    indent = m.end()
++                elif lines[i].startswith("  ") or (not lines[i].strip() and i + 1 < len(lines) and lines[i + 1].startswith("  ")):
++                    items[-1].append(re.sub(rf"^ {{1,{indent}}}", "", lines[i]))   # (a blank line: the item goes on after it)
+                 else:
+-                    items.append(re.sub(r"^(\d+\.|-) ", "", lines[i]))
++                    break
+                 i += 1
+             if contents:
++                items = [" ".join(t.strip() for t in it) for it in items]
+                 items = [f'<a href="#{sections.get(t.strip(), slug(t))}">{inline(t)}</a>' for t in items]
+             else:
+-                items = [inline(t) for t in items]
++                items = [item(it) for it in items]
+             tag = "ol" if ordered else "ul"
+             out.append(f"<{tag}>" + "".join(f"<li>{t}</li>" for t in items) + f"</{tag}>")
+             continue

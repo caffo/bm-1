@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0c">
+<title>BM-1 · Black Metal Machine</title>
+<style>
+:root {
+  --bg: #0a0a0c; --panel: #161418; --line: #342f38;
+  --text: #eae4d8; --dim: #8a8288; --blood: #d41c28; --frost: #c8bfb4;
+  color-scheme: dark;
+}
+input, select, button { accent-color: var(--blood); touch-action: manipulation; }
+::selection { background: var(--blood); color: var(--text); }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { touch-action: pan-y; overscroll-behavior: none; -webkit-text-size-adjust: 100%; }
+body { background: var(--bg); color: var(--text); margin: 0; padding: 12px; font: 14px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; user-select: none; -webkit-user-select: none; }
+#app { max-width: 520px; margin: 0 auto; border: 1px solid var(--line); background: var(--bg); }
+/* Band 1: Header */
+header { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+.left-h { display: flex; align-items: center; gap: 8px; }
+#styleSel { background: var(--blood); color: var(--text); border: 0; padding: 4px 8px; font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; }
+#modeSel { background: var(--panel); color: var(--dim); border: 1px solid var(--line); padding: 4px 6px; font: inherit; font-size: 16px; cursor: pointer; }
+#bpm { color: var(--text); font-weight: 700; font-variant-numeric: tabular-nums; }
+/* Band 2: Clean Center */
+#center { display: flex; flex-direction: column; align-items: center; padding: 14px 12px 10px; }
+canvas { width: 220px; height: 220px; display: block; cursor: pointer; }
+.controls { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; justify-content: center; }
+button { background: var(--panel); color: var(--text); border: 1px solid var(--line); padding: 5px 10px; font: inherit; cursor: pointer; }
+button.hot, button[aria-pressed="true"] { background: var(--blood); border-color: var(--blood); color: var(--text); }
+button.frost[aria-pressed="true"] { background: var(--frost); border-color: var(--frost); color: var(--bg); }
+#keys { display: grid; grid-template-columns: repeat(12, 1fr); gap: 3px; width: 100%; margin-top: 12px; }
+#keys button { padding: 6px 0; font-size: 11px; }
+#keys button.in { border-color: var(--dim); }
+#keys button.root { border-color: var(--blood); }
+/* Band 3: Direct 4-knob footer */
+#footer { border-top: 1px solid var(--line); padding: 8px 10px 12px; }
+#tabs { display: flex; gap: 4px; justify-content: space-between; margin-bottom: 10px; }
+#tabs button { flex: 1; padding: 4px 2px; font-size: 11px; text-transform: uppercase; color: var(--dim); }
+#tabs button.active { color: var(--text); border-color: var(--blood); background: var(--panel); }
+#knobs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.knob { border: 1px solid var(--line); background: var(--panel); padding: 8px 6px; text-align: center; }
+.knob label { display: block; font-size: 11px; text-transform: uppercase; color: var(--dim); margin-bottom: 6px; }
+.knob input[type="range"] { width: 100%; accent-color: var(--blood); margin: 4px 0; }
+.knob .val { font-size: 14px; font-weight: 700; color: var(--text); font-variant-numeric: tabular-nums; margin-top: 4px; }
+.hint { text-align: center; color: var(--dim); font-size: 11px; padding: 6px 10px 10px; }
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <div class="left-h">
+      <select id="styleSel" aria-label="Style"></select>
+      <select id="modeSel" aria-label="Mode"></select>
+    </div>
+    <div id="bpm">172</div>
+  </header>
+
+  <section id="center">
+    <canvas id="cv" width="220" height="220"></canvas>
+    <div class="controls">
+      <button id="go" class="hot">Unleash</button>
+      <button id="play" hidden>Silence</button>
+      <button id="next">Next Section</button>
+      <button id="freeze" class="frost" aria-pressed="false">Freeze</button>
+      <button id="reset">Reset</button>
+    </div>
+    <div id="keys"></div>
+  </section>
+
+  <section id="footer">
+    <div id="tabs"></div>
+    <div id="knobs"></div>
+  </section>
+  <div class="hint">Hold a note to play it: the band's chord follows · Shift+click to edit scale</div>
+</div>
+<script>
+"use strict";
+/* Prevent iOS Safari pinch/double-tap zoom on the vertical mobile interface */
+document.addEventListener("gesturestart", (e) => e.preventDefault(), { passive: false });
+document.addEventListener("gesturechange", (e) => e.preventDefault(), { passive: false });
+let lastTap = 0;
+document.addEventListener("touchend", (e) => {
+  const now = Date.now();
+  if (now - lastTap <= 300) e.preventDefault();
+  lastTap = now;
+}, { passive: false });
+const P = { TEMPO:0,CHAOS:1,FORM:2,INTENS:3, GUITAR:4,GAIN:5,TREM:6,GVOIC:7, SYNTH:8,SDENS:9,SCOL:10,SOCT:11,
+            BASS:12,BFUZZ:13,WIND:14,SHRIEK:15, DRUMS:16,DSTYLE:17,DFILL:18,CYM:19, KVLT:20,REVERB:21,SIZE:22,ECHO:23,
+            ROOT:24,TUNE:25,MIDI:26,MODE:27 };
+const PAGES = [
+  ["Ritual",  [[P.TEMPO,"Tempo"],[P.CHAOS,"Chaos"],[P.FORM,"Form"],[P.INTENS,"Intens"]]],
+  ["Guitars", [[P.GUITAR,"Level"],[P.GAIN,"Gain"],[P.TREM,"Trem"],[P.GVOIC,"Voice"]]],
+  ["Synth",   [[P.SYNTH,"Level"],[P.SDENS,"Dens"],[P.SCOL,"Colour"],[P.SOCT,"Octave"]]],
+  ["Atmos",   [[P.BASS,"Bass"],[P.BFUZZ,"Fuzz"],[P.WIND,"Wind"],[P.SHRIEK,"Shriek"]]],
+  ["Drums",   [[P.DRUMS,"Level"],[P.DSTYLE,"Style"],[P.DFILL,"Fills"],[P.CYM,"Cym"]]],
+  ["Necro",   [[P.KVLT,"Kvlt"],[P.REVERB,"Reverb"],[P.SIZE,"Size"],[P.ECHO,"Echo"]]],
+  ["Setup",   [[P.ROOT,"Root"],[P.TUNE,"Tune"],[P.MIDI,"MIDI"],[P.MODE,"Mode"]]],
+];
+const $ = (id) => document.getElementById(id);
+let W, wasmBytes, ac, node, ready = false, playing = true, frozen = false, state = null;
+let piece = 0, page = 0, par = [], pool = 0x5AD;
+
+function cstr(ptr) {
+  const m = new Uint8Array(W.memory.buffer);
+  let e = ptr;
+  while (m[e]) e++;
+  return new TextDecoder().decode(m.subarray(ptr, e));
+}
+const ptext = (p, v) => cstr(W.app_param_text(p, v));
+const noteName = (i) => cstr(W.app_note_name(i));
+const pieceName = (i) => cstr(W.app_piece_name(i));
+const secName = (s) => cstr(W.app_sec_name(s));
+function send(m) { if (ready) node.port.postMessage(m); }
+function sendAll() {
+  for (let p = 0; p < W.app_nparams(); p++) send({ t: "set", p, v: par[p] });
+  send({ t: "set", p: P.MIDI, v: 0 });
+  send({ t: "pool", v: pool });
+}
+function loadPreset(i) {
+  piece = i;
+  par = Array.from({ length: W.app_nparams() }, (_, p) => W.app_piece_par(i, p));
+  pool = W.app_piece_pool(i);
+  send({ t: "subgenre", v: i });
+  sendAll();
+  send({ t: "seed", v: Date.now() & 0xffff });
+  send({ t: "regrow" });
+  renderUI();
+}
+function poolAbs() { const r = par[P.ROOT]; return ((pool << r) | (pool >> (12 - r))) & 0xfff; }
+
+function renderUI() {
+  $("bpm").textContent = `${noteName(par[P.ROOT])} · ${par[P.TEMPO]}`;
+  $("styleSel").value = piece;
+  $("modeSel").value = par[P.MODE];
+
+  const keys = $("keys"), ap = poolAbs();
+  keys.innerHTML = "";
+  for (let i = 0; i < 12; i++) {
+    const b = document.createElement("button");
+    b.textContent = noteName(i);
+    if ((ap >> i) & 1) b.classList.add("in");
+    if (i === par[P.ROOT]) b.classList.add("root");
+    /* a note sounds while its button is held, in the octave of middle C; a click from the keyboard plays it briefly */
+    const key = (d) => send({ t: "key", v: 60 + i, d });
+    b.onpointerdown = (e) => { if (!e.shiftKey) key(1); };
+    b.onpointerup = b.onpointerleave = b.onpointercancel = () => key(0);
+    b.onclick = (e) => {
+      if (e.shiftKey) {
+        const rel = (i - par[P.ROOT] + 12) % 12;
+        if (rel === 0) return;
+        const np = pool ^ (1 << rel);
+        let c = 0; for (let k = 0; k < 12; k++) c += (np >> k) & 1;
+        if (c < 3) return;
+        pool = np; send({ t: "pool", v: pool }); renderUI();
+      } else if (e.detail === 0) {
+        key(1);
+        setTimeout(() => key(0), 300);
+      }
+    };
+    keys.appendChild(b);
+  }
+
+  const tabs = $("tabs");
+  tabs.innerHTML = "";
+  PAGES.forEach(([name], idx) => {
+    const b = document.createElement("button");
+    b.textContent = name;
+    if (idx === page) b.className = "active";
+    b.onclick = () => { page = idx; renderUI(); };
+    tabs.appendChild(b);
+  });
+
+  const kb = $("knobs");
+  kb.innerHTML = "";
+  for (const [p, lbl] of PAGES[page][1]) {
+    const box = document.createElement("div");
+    box.className = "knob";
+    box.innerHTML = `<label>${lbl}</label><input type="range" min="${W.app_param_lo(p)}" max="${W.app_param_hi(p)}" value="${par[p]}"><div class="val">${ptext(p, par[p])}</div>`;
+    const inp = box.querySelector("input"), out = box.querySelector(".val");
+    inp.oninput = () => {
+      par[p] = +inp.value;
+      out.textContent = ptext(p, par[p]);
+      send({ t: "set", p, v: par[p] });
+      if (p === P.MODE) { pool = W.app_mode_pool(par[P.MODE]); send({ t: "pool", v: pool }); renderUI(); }
+      else if (p === P.TEMPO || p === P.ROOT) $("bpm").textContent = `${noteName(par[P.ROOT])} · ${par[P.TEMPO]}`;
+    };
+    kb.appendChild(box);
+  }
+}
+
+const g = $("cv").getContext("2d");
+function drawCenter() {
+  const w = 220, cx = 110, cy = 108, r = 68;
+  g.clearRect(0, 0, w, w);
+  const ap = poolAbs(), root = par[P.ROOT];
+  let chord = 0;
+  if (state) for (let i = 0; i < 4; i++) chord |= 1 << (state[16 + i] % 12);
+  const fr = state && state[1] > 0;
+  const on = state && state[0] > 0;
+
+  /* Discreet 12-note scale ring */
+  for (let i = 0; i < 12; i++) {
+    const a = (i / 12) * Math.PI * 2, x = cx + Math.sin(a) * r, y = cy - Math.cos(a) * r;
+    const inS = (ap >> i) & 1, ch = (chord >> i) & 1;
+    if (i === root) { g.strokeStyle = "#eae4d8"; g.lineWidth = 1.5; g.beginPath(); g.arc(x, y, 7.5, 0, Math.PI * 2); g.stroke(); }
+    g.fillStyle = ch ? (fr ? "#c8bfb4" : "#d41c28") : inS ? "#8a8288" : "#342f38";
+    g.beginPath(); g.arc(x, y, ch ? 5.5 : inS ? 3 : 2, 0, Math.PI * 2); g.fill();
+  }
+
+  /* Section badge at top */
+  g.textAlign = "center"; g.textBaseline = "middle";
+  g.fillStyle = fr ? "#c8bfb4" : "#d41c28";
+  g.font = "bold 12px monospace";
+  g.fillText(fr ? "FROZEN" : (state ? secName(state[4] | 0) : "INTRO"), cx, 16);
+
+  /* Big chord root dead center */
+  g.fillStyle = fr ? "#c8bfb4" : "#eae4d8";
+  g.font = "bold 32px monospace";
+  g.fillText(state ? noteName((state[2] | 0) % 12) : noteName(root), cx, cy);
+
+  /* Subtle 4-beat tempo dots at bottom */
+  const beat = state ? ((state[13] | 0) >> 2) & 3 : 0;
+  for (let i = 0; i < 4; i++) {
+    const bx = cx - 24 + i * 16, act = on && i === beat;
+    g.fillStyle = act ? "#d41c28" : "#342f38";
+    g.beginPath(); g.arc(bx, 202, act ? 4 : 2.5, 0, Math.PI * 2); g.fill();
+  }
+  requestAnimationFrame(drawCenter);
+}
+
+async function begin() {
+  ac = new AudioContext({ sampleRate: 44100 });
+  await ac.audioWorklet.addModule("worklet.js");
+  node = new AudioWorkletNode(ac, "bm-app", { numberOfInputs: 0, numberOfOutputs: 1, outputChannelCount: [2] });
+  node.connect(ac.destination);
+  const pReady = new Promise((res) => {
+    node.port.onmessage = (e) => {
+      if (e.data.t === "ready") res();
+      else if (e.data.t === "state") state = e.data.st;
+    };
+  });
+  const queue = [{ t: "seed", v: Date.now() & 0xffff }, { t: "subgenre", v: piece }];
+  for (let p = 0; p < W.app_nparams(); p++) queue.push({ t: "set", p, v: par[p] });
+  queue.push({ t: "set", p: P.MIDI, v: 0 }, { t: "pool", v: pool }, { t: "gain", v: 2400 }, { t: "regrow" }, { t: "play", v: 1 });
+  node.port.postMessage({ t: "load", wasm: wasmBytes.slice(0), queue });
+  await pReady;
+  ready = true;
+  await ac.resume();
+  $("go").hidden = true;
+  $("play").hidden = false;
+}
+
+(async function main() {
+  wasmBytes = await (await fetch("bm.wasm")).arrayBuffer();
+  const stub = new Proxy({}, { get: () => () => 0 });
+  const { instance } = await WebAssembly.instantiate(wasmBytes.slice(0), { env: stub, wasi_snapshot_preview1: stub });
+  W = instance.exports;
+  if (W._initialize) W._initialize();
+  for (let i = 0; i < W.app_npieces(); i++) {
+    const o = document.createElement("option"); o.value = i; o.textContent = pieceName(i);
+    $("styleSel").appendChild(o);
+  }
+  for (let m = 0; m < W.app_nmodes(); m++) {
+    const o = document.createElement("option"); o.value = m; o.textContent = ptext(P.MODE, m);
+    $("modeSel").appendChild(o);
+  }
+  loadPreset(0);
+  drawCenter();
+  $("go").onclick = begin;
+  $("play").onclick = () => { playing = !playing; send({ t: "play", v: playing ? 1 : 0 }); $("play").textContent = playing ? "Silence" : "Unleash"; };
+  $("next").onclick = () => send({ t: "next" });
+  $("freeze").onclick = (e) => { frozen = !frozen; send({ t: "freeze", v: frozen ? 1 : 0 }); e.target.setAttribute("aria-pressed", frozen ? "true" : "false"); };
+  $("styleSel").onchange = (e) => loadPreset(+e.target.value);
+  $("modeSel").onchange = (e) => { par[P.MODE] = +e.target.value; pool = W.app_mode_pool(par[P.MODE]); send({ t: "set", p: P.MODE, v: par[P.MODE] }); send({ t: "pool", v: pool }); renderUI(); };
+  $("reset").onclick = () => loadPreset(piece);
+})();
+</script>
+</body>
+</html>

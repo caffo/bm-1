@@ -1,0 +1,50 @@
+# The live preset switch as it sounds (WAV): each switch while playing is a passage of sixteen bars.
+# Raw to DSBM and back: Raw has no synth, so DSBM's fades across the passage, and both are in Aeolian, so only
+# the root steps. Raw to Cosmic changes the root and the scale.
+# The key steps on the way, and after the passage the root and the scale that sound are the new preset's.
+master 2400
+wait 150
+expect playing 1
+expect piece 0
+wait 8000
+
+# Raw -> DSBM: the synth fades in across the passage (about 26 s)
+peakreset
+wav 01-raw-to-dsbm.wav
+turn PRESET -1
+expect piece 5
+expect root 4
+wait 45000
+wavstop
+# A Aeolian
+expect root 9
+expect scale 1453
+expect peak_db_max -0.2
+expect peak_db_min -28
+
+# DSBM -> Raw (about 26 s)
+peakreset
+wav 02-dsbm-to-raw.wav
+turn PRESET 1
+expect piece 0
+expect root 9
+wait 42000
+wavstop
+# E Aeolian
+expect root 4
+expect scale 1453
+expect peak_db_max -0.2
+expect peak_db_min -28
+
+# Raw -> Cosmic (about 23 s)
+peakreset
+wav 03-raw-to-cosmic.wav
+turn PRESET 1
+expect piece 1
+wait 30000
+wavstop
+# C# Phrygian
+expect root 1
+expect scale 1451
+expect peak_db_max -0.2
+expect peak_db_min -28

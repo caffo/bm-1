@@ -1,0 +1,99 @@
+# A project saved by the firmware whose sixth preset was Crypt (project format 2), with its second slot and
+# its sixth edited: the new firmware starts with the DSBM recipe in the sixth slot and the other five as
+# saved, whether the sixth was the active slot or not. par0 is Tempo, par24 Root, par27 Mode.
+# Whichever slot was active when it was saved, the FM-1 starts in Raw, the first.
+# A second before each turn of K1: a knob turned again within half a second moves in larger steps.
+master 2400
+wait 150
+tap PLAY
+wait 100
+expect playing 0
+
+# the second slot, Cosmic: Tempo from 164 to 150
+spin PRESET 1
+wait 200
+expect piece 1
+tap HOME
+wait 1000
+spin K1 -14
+expect par0 150
+
+# the sixth slot: Tempo from 120 to 108; then back to Cosmic, the active slot when saved
+spin PRESET -1
+wait 200
+spin PRESET -1
+wait 200
+expect piece 5
+wait 1000
+spin K1 -12
+expect par0 108
+spin PRESET 1
+wait 200
+spin PRESET 1
+wait 200
+expect piece 1
+tap SAVE
+expect store_writes 1
+
+# what is saved becomes what the older firmware left, and the FM-1 starts again: in Raw, with Cosmic as saved
+# and the recipe in the sixth slot when the knob gets to each (A Aeolian at 120 BPM)
+project_format 2
+reboot
+wait 300
+expect piece 0
+tap PLAY
+wait 100
+spin PRESET 1
+wait 200
+expect piece 1
+expect par0 150
+spin PRESET -1
+wait 200
+spin PRESET -1
+wait 200
+expect piece 5
+expect par0 120
+expect par24 9
+expect par27 0
+
+# the same with the sixth slot active when saved: edited again, saved, made the older firmware's
+wait 1000
+spin K1 -12
+expect par0 108
+tap SAVE
+project_format 2
+reboot
+wait 300
+expect piece 0
+tap PLAY
+wait 100
+spin PRESET -1
+wait 200
+expect piece 5
+expect par0 120
+spin PRESET 1
+wait 200
+spin PRESET 1
+wait 200
+expect piece 1
+expect par0 150
+spin PRESET -1
+wait 200
+spin PRESET -1
+wait 200
+expect piece 5
+
+# a project of this firmware keeps its sixth slot as saved: Tempo to 108, saved, read back after a restart
+wait 1000
+spin K1 -12
+expect par0 108
+tap SAVE
+reboot
+wait 300
+expect piece 0
+tap PLAY
+wait 100
+spin PRESET -1
+wait 200
+expect piece 5
+expect par0 108

@@ -1,0 +1,97 @@
+# A black key of the two middle octaves changes the type of the chord a white key holds,
+# as a player plays it: SEL's help card
+# says so, the black key is bright while it is down, and the chord on the screen takes its type and gives it back.
+# The eight type keys and A#3 are lit at the middle level only while a chord from the keys is held.
+# chord: the synth's pitch classes, a bit each from C (bit 0). keys_lit, keys_mid: the keys lit bright and at the
+# middle level, a bit each key from F3 (bit 0); the white keys are 0x5ad5ad5, with the type keys and A#3 0x7fffff5
+master 2400
+wait 6000
+expect piece 0
+expect section 1
+
+# SEL held: its help card has the black keys' line and A#3's
+press SEL
+wait 1200
+shot help-sel.png
+release SEL
+wait 500
+
+# no chord held: the white keys lit, the black keys dark
+leds
+expect keys_lit 0
+expect keys_mid 0x5ad5ad5
+
+# Raw's E Aeolian: F4 (I) holds Em7, E G B D; the type keys and A#3 are lit with the white keys
+key 12 down
+wait 100
+expect live_pc 4
+expect chord 0x894
+leds
+expect keys_lit 0x1000
+expect keys_mid 0x7ffeff5
+shot em7.png
+# A#4 (Sus 4) down: E A B; the key is bright beside F4
+key 17 down
+wait 100
+expect chord 0xa10
+expect chordroot 4
+leds
+expect keys_lit 0x21000
+expect keys_mid 0x7fdeff5
+shot esus4.png
+# let go: Em7 again
+key 17 up
+wait 100
+expect chord 0x894
+leds
+expect keys_lit 0x1000
+# C#4 (Turned) pressed before the white key: G4 (II, F#m7b5) is F# minor, F# A C#
+key 12 up
+key 8 down
+wait 100
+key 14 down
+wait 100
+expect live_pc 6
+expect chord 0x242
+leds
+expect keys_lit 0x4100
+expect keys_mid 0x7ffbef5
+shot fsm.png
+# let go: F#m7b5 again, F# A C E
+key 8 up
+wait 100
+expect chord 0x251
+# G4 let go, its chord stays and G4 stays bright; A#4 (Sus 4) types it with no white key down: F# B C#
+key 14 up
+wait 6000
+expect live_pc 6
+key 17 down
+wait 100
+expect chord 0x842
+leds
+expect keys_lit 0x24000
+key 17 up
+wait 100
+expect chord 0x251
+leds
+expect keys_lit 0x4000
+# A#3 gives the song's chords back; it is bright while down, as every key
+key 5 down
+wait 100
+expect live_pc -1
+leds
+expect keys_lit 0x20
+key 5 up
+wait 100
+leds
+expect keys_lit 0
+expect keys_mid 0x5ad5ad5
+
+# with no chord held from the keys a black key changes nothing: F#5 (Aug) alone, bright while down, the others dark
+key 25 down
+wait 100
+expect live_pc -1
+leds
+expect keys_lit 0x2000000
+expect keys_mid 0x5ad5ad5
+key 25 up

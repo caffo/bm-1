@@ -1,0 +1,164 @@
+# A tap of SEL takes the song through a buildup of 4 bars and a breakdown of 8, and on to its next VERSE.
+# In Raw, then in DSBM, at another tempo.
+master 2400
+wait 150
+expect playing 1
+expect piece 0
+
+# Raw at 174 BPM: a bar is 1379 ms, the INTRO four bars, the VERSE eight
+wait 6000
+expect section 1
+
+# SEL with a key edits the scale, SEL held opens its help card, SEL with EDIT starts a new song: no detour
+press SEL
+wait 50
+tapkey 1
+wait 50
+release SEL
+wait 1500
+expect dirty 1
+expect section 1
+press SEL
+wait 1200
+shot help-sel.png
+release SEL
+wait 1500
+expect section 1
+# a knob turned while SEL is held keeps the help card shut; SEL let go after that long is still no tap
+press SEL
+wait 50
+spin K4 1
+wait 1200
+release SEL
+wait 1400
+expect section 1
+# another button tapped while SEL is held: SEL was not let go with nothing else, so it is no tap
+press SEL
+wait 50
+tap HOME
+wait 50
+release SEL
+wait 1400
+expect section 1
+press SEL
+wait 50
+tap EDIT
+wait 50
+release SEL
+wait 1500
+expect section 0
+wait 5600
+expect section 1
+
+# one tap, in the first VERSE: the buildup at the next bar line, four bars; the breakdown, eight; then the song's
+# next VERSE, its fifth section (form_pos 4)
+expect form_pos 1
+peakreset
+wav 01-raw-detour.wav
+tap SEL
+wait 100
+shot tap-buildup.png
+wait 1400
+expect section 8
+shot buildup.png
+wait 5517
+expect section 9
+shot breakdown.png
+# a tap in the breakdown does nothing, and says nothing
+tap SEL
+wait 100
+shot tap-in-breakdown.png
+wait 11000
+expect section 1
+expect form_pos 4
+wait 1400
+
+# a second tap, in the buildup, starts the breakdown at the next bar line. No VERSE is ahead of Raw's second one:
+# the song goes on to the VERSE of its next time round (form_pos 1)
+tap SEL
+wait 1500
+expect section 8
+tap SEL
+wait 100
+shot tap-breakdown.png
+wait 1400
+expect section 9
+wait 11100
+expect section 1
+expect form_pos 1
+wavstop
+expect peak_db_max -0.2
+expect peak_db_min -28
+
+# a tap in the BRIDGE: the sections between it and the next VERSE are skipped
+tap EDIT
+wait 1500
+expect section 2
+expect form_pos 2
+tap SEL
+wait 1400
+expect section 8
+wait 16600
+expect section 1
+expect form_pos 4
+
+# a tap in the OUTRO, the song's last section: the VERSE of its next time round, and on from there in its order
+tap EDIT
+wait 1500
+tap EDIT
+wait 1500
+tap EDIT
+wait 1500
+tap EDIT
+wait 1500
+tap EDIT
+wait 1500
+tap EDIT
+wait 1500
+tap EDIT
+wait 1500
+expect section 7
+expect form_pos 11
+tap SEL
+wait 1400
+expect section 8
+wait 16600
+expect section 1
+expect form_pos 1
+tap EDIT
+wait 1500
+expect section 2
+expect form_pos 2
+
+# stopped, a tap does nothing
+tap PLAY
+wait 300
+expect playing 0
+tap SEL
+wait 100
+shot tap-stopped.png
+
+# DSBM, from a new song: 120 BPM, a bar is 2000 ms. A tap in the INTRO goes on to the song's first VERSE
+spin PRESET -1
+wait 200
+expect piece 5
+tap PLAY
+wait 1000
+expect playing 1
+expect section 0
+peakreset
+wav 02-dsbm-detour.wav
+tap SEL
+wait 2100
+expect section 8
+shot dsbm-buildup.png
+wait 8000
+expect section 9
+shot dsbm-breakdown.png
+wait 16000
+expect section 1
+expect form_pos 1
+wait 2000
+wavstop
+expect peak_db_max -0.2
+expect peak_db_min -28

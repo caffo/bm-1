@@ -1,0 +1,201 @@
+# The keys that do something are lit: with
+# Lights on and the song playing the sixteen white keys are lit at the middle level (plat_lights_mid), each sets the
+# band's chord; while a chord from the keys is held the eight black keys of the two middle octaves (they change its
+# type) and A#3 (key 5, it gives the harmony back to the song) are lit too; F#3 and G#3 (keys 1 and 3) are never lit.
+# A key down is bright, and the white key whose chord the band is on stays bright until another white key or A#3
+# ends that chord. Stopped, a key does nothing and no key is lit; SEL held shows the scale's notes, as
+# SEL + key edits them, playing or stopped; Lights off lights none. keys_lit and keys_mid are the keys lit bright and
+# at the middle level, a bit each from F3 (bit 0): the white keys are 0x5ad5ad5, the eight type keys and A#3
+# 0x252a520, both 0x7fffff5
+master 2400
+wait 500
+expect playing 1
+expect piece 0
+expect root 4
+leds
+expect keys_lit 0
+expect keys_mid 0x5ad5ad5
+
+# G3 held is bright while it is down, stays bright for as long as its chord is held, and the type keys and A#3 are
+# lit with the white keys; A#3 is bright while it is down and gives back the first picture
+key 2 down
+wait 100
+leds
+expect keys_lit 4
+expect keys_mid 0x7fffff1
+key 2 up
+wait 100
+expect live_pc 6
+expect keys_lit 4
+expect keys_mid 0x7fffff1
+wait 6000
+expect live_pc 6
+leds
+expect keys_lit 4
+key 5 down
+wait 100
+expect live_pc -1
+leds
+expect keys_lit 0x20
+expect keys_mid 0x5ad5ad5
+key 5 up
+wait 100
+leds
+expect keys_lit 0
+expect keys_mid 0x5ad5ad5
+
+# a black key held with no chord held does nothing: bright while it is down, dark when let go
+key 1 down
+wait 100
+leds
+expect keys_lit 2
+expect keys_mid 0x5ad5ad5
+key 1 up
+wait 100
+expect keys_lit 0
+expect keys_mid 0x5ad5ad5
+
+# SEL held: Raw's E minor, as the lights showed before the chord keys; SEL + F adds F and it shows at once
+press SEL
+wait 100
+leds
+expect keys_lit 0x6ad6ad6
+expect keys_mid 0
+tapkey 0
+wait 100
+leds
+expect keys_lit 0x7ad7ad7
+tapkey 0
+wait 100
+expect keys_lit 0x6ad6ad6
+release SEL
+wait 100
+expect keys_lit 0
+expect keys_mid 0x5ad5ad5
+
+# Cosmic, another root and scale (C# Phrygian): the same picture, and its own scale under SEL
+spin PRESET 1
+wait 40000
+expect piece 1
+leds
+expect keys_lit 0
+expect keys_mid 0x5ad5ad5
+# D4 (VI) held and let go: bright for as long as its chord is held, past the two bars at 164 BPM that ended it before
+key 9 down
+wait 300
+expect live_pc 9
+expect keys_lit 0x200
+expect keys_mid 0x7fffdf5
+key 9 up
+wait 100
+expect live_pc 9
+expect keys_lit 0x200
+wait 2900
+expect live_pc 9
+leds
+expect keys_lit 0x200
+# two white keys down are both bright; let go over C4, C4's chord is held and C4 alone stays bright
+key 7 down
+key 11 down
+wait 100
+leds
+expect keys_lit 0x880
+key 11 up
+wait 100
+expect live_pc 8
+expect keys_lit 0x80
+key 7 up
+wait 100
+expect keys_lit 0x80
+wait 3000
+expect live_pc 8
+leds
+expect keys_lit 0x80
+expect keys_mid 0x7ffff75
+tapkey 5
+wait 100
+expect live_pc -1
+leds
+expect keys_lit 0
+expect keys_mid 0x5ad5ad5
+press SEL
+wait 100
+leds
+expect keys_lit 0x2b5ab5a
+expect keys_mid 0
+release SEL
+wait 100
+expect keys_lit 0
+expect keys_mid 0x5ad5ad5
+
+# stopped with a chord held: no key is lit, not a key down; SEL held still shows the scale; PLAY again, the first
+# picture
+tapkey 7
+wait 100
+expect keys_lit 0x80
+tap PLAY
+wait 300
+expect playing 0
+leds
+expect keys_lit 0
+expect keys_mid 0
+key 2 down
+wait 100
+leds
+expect keys_lit 0
+expect keys_mid 0
+key 2 up
+press SEL
+wait 100
+leds
+expect keys_lit 0x2b5ab5a
+expect keys_mid 0
+release SEL
+wait 100
+expect keys_lit 0
+expect keys_mid 0
+tap PLAY
+wait 300
+expect playing 1
+leds
+expect keys_lit 0
+expect keys_mid 0x5ad5ad5
+
+# a chord from a MIDI note outside the keys (F2, note 41, on channel 1) is held as a key's is: A#3 and the type keys
+# do something, so they are lit; the FM-1 has no key of that note, so none is bright. A#3 ends it
+midi 90 29 64
+wait 100
+midi 80 29 00
+wait 100
+expect live_pc 1
+leds
+expect keys_lit 0
+expect keys_mid 0x7fffff5
+tapkey 5
+wait 100
+expect live_pc -1
+expect keys_lit 0
+expect keys_mid 0x5ad5ad5
+
+# Lights at 2 (no glow on the buttons): the same keys; at 0 none, not even a held key or under SEL
+tap GLO
+spin K4 1
+wait 100
+leds
+expect keys_lit 0
+expect keys_mid 0x5ad5ad5
+spin K4 -2
+wait 100
+leds
+expect keys_lit 0
+expect keys_mid 0
+key 2 down
+wait 100
+expect keys_lit 0
+expect keys_mid 0
+press SEL
+wait 100
+expect keys_lit 0
+expect keys_mid 0
+release SEL
+key 2 up

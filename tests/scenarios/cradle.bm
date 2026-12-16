@@ -1,0 +1,26 @@
+# Cradle, the third preset, leans to Cradle of Filth: twin guitars
+# in thirds, choir keys, a loud shriek, and a faster pace than the 162 BPM it had as Throne.
+master 2400
+wait 150
+tap PLAY
+spin PRESET 1
+wait 200
+spin PRESET 1
+wait 200
+expect piece 2
+# Tempo, Voicing (2 is 3rd), Colour (1 is Choir), Shriek
+expect par0 176
+expect par7 2
+expect par10 1
+expect par15 55
+tap PLAY
+peakreset
+expect sixteenths >-1
+wav cradle.wav
+wait 30000
+shot cradle.png
+wavstop
+# the tempo that sounds: 30 s at 176 BPM is 352 sixteenths, from the 1 read above
+expect sixteenths 353
+expect peak_db_max -0.2
+expect peak_db_min -28

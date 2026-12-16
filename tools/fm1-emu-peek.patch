@@ -1,0 +1,31 @@
+diff --git a/crates/fm1-live/src/main.rs b/crates/fm1-live/src/main.rs
+index 24f17e8..c962483 100644
+--- a/crates/fm1-live/src/main.rs
++++ b/crates/fm1-live/src/main.rs
+@@ -633,6 +633,11 @@ fn bench(o: &Opts, ms: u64, theme: &'static panel::Theme) {
+         let (dir, step) = v.split_once(',').unwrap_or((&v, "40"));
+         (dir.to_string(), step.parse().ok().filter(|&s| s > 0).unwrap_or(40))
+     });
++    // FM1_BENCH_PEEK=ADDR,ADDR,...: the RAM words at those addresses (hex), a line each time the first changes
++    let peek: Vec<u32> = std::env::var("FM1_BENCH_PEEK").ok().map(|v| {
++        v.split(',').filter_map(|a| u32::from_str_radix(a.trim().trim_start_matches("0x"), 16).ok()).collect()
++    }).unwrap_or_default();
++    let mut peek_last = 0u32;
+     let (mut next_frame, mut nframes) = (0u64, 0u32);
+     if let Some((dir, _)) = &film {
+         if let Err(e) = std::fs::create_dir_all(dir) {
+@@ -681,6 +686,14 @@ fn bench(o: &Opts, ms: u64, theme: &'static panel::Theme) {
+             std::process::exit(1);
+         }
+         insns += 100_000;
++        if let Some(&first) = peek.first() {
++            let w = m.soc.read32(first);
++            if w != peek_last {
++                peek_last = w;
++                let words: Vec<String> = peek.iter().map(|&a| m.soc.read32(a).to_string()).collect();
++                println!("peek {} {}", m.soc.periph.ms(), words.join(" "));
++            }
++        }
+         if std::env::var_os("FM1_BENCH_TRACE").is_some() {
+             // a checkpoint to diff between runs (JIT against the interpreter)
+             eprintln!("cp {insns} cyc {} pc {:#010x} sp {:#x} r {:x?}", m.soc.periph.cycles, m.cpu.pc, m.cpu.sp, &m.cpu.regs[..8]);

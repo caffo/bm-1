@@ -1,0 +1,67 @@
+# Hybrid live controls, all 7 pages, Freeze, Section advance, Scale edit (SEL+key), Save & Reboot
+master 2400
+wait 500
+expect playing 1
+expect piece 0
+
+# Visit all 7 pages and capture screenshots
+shot page-ritual.png
+tap ENV
+wait 150
+shot page-guitars.png
+tap ARP
+wait 150
+shot page-synth.png
+tap LFO
+wait 150
+shot page-atmos.png
+tap SEQ
+wait 150
+shot page-drums.png
+tap FX
+wait 150
+shot page-necro.png
+tap GLO
+wait 150
+shot page-setup.png
+tap HOME
+wait 150
+
+# Live key pull (key 2 = G3, degree II: F# in E Aeolian)
+tapkey 2
+wait 300
+expect live_pc 6
+shot live-pull.png
+
+# SEL + key edits scale pool (toggle F# = key 1 -> pc 6, rel 2 from E root)
+press SEL
+wait 50
+tapkey 1
+wait 50
+release SEL
+wait 100
+expect dirty 1
+
+# EDIT triggers section advance on next bar
+tap EDIT
+wait 2000
+shot next-section.png
+
+# REC toggles Freeze
+tap REC
+wait 300
+expect frozen 1
+shot frozen.png
+tap REC
+wait 200
+expect frozen 0
+
+# Modify Kvlt on Necro page, save, reboot, verify persistence
+tap FX
+spin K1 -12
+expect par20 64
+tap SAVE
+expect store_writes 1
+reboot
+wait 300
+expect par20 64

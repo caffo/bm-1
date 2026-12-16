@@ -1,0 +1,36 @@
+# ALGORITHM turned while the song plays keeps the song: its scale passes into the new mode over 8 bars.
+# Stopped, the mode is there at once.
+# scale: the scale that sounds, a bit for each semitone above the root (1453 Aeolian, 1451 Phrygian, 2477 Harm min).
+master 2400
+wait 150
+expect playing 1
+expect piece 0
+expect scale 1453
+# Raw at 174 BPM: a bar is 1379 ms, the INTRO four bars
+wait 6000
+expect section 1
+expect par27 0
+
+# the turn: the screen has the new mode and its message at once, the sound has the old scale, the song goes on
+spin ALGO 1
+wait 300
+expect par27 1
+expect message 1
+expect scale 1453
+expect section 1
+shot algorithm-turned.png
+# nine bar lines on (12.4 s) the scale is Phrygian's, and the song is still in its first time round
+wait 12500
+expect scale 1451
+expect playing 1
+expect form_pos >-1
+expect section >-1
+
+# stopped: the mode at once
+tap PLAY
+wait 300
+expect playing 0
+spin ALGO 1
+wait 300
+expect par27 2
+expect scale 2477
