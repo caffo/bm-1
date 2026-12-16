@@ -1,8 +1,9 @@
 // The site (site/, built by tools/release.sh) as a Cloudflare Worker of static files at bm-1.caffo.cc:
-// npx wrangler deploy
+// tools/deploy_site.sh. Its script runs only for Dosage's web fonts (tools/site_worker.js)
 {
   "name": "bm-1",
+  "main": "tools/site_worker.js",
   "compatibility_date": "2026-06-01",
-  "assets": { "directory": "./site" },
+  "assets": { "directory": "./site", "binding": "ASSETS", "run_worker_first": ["/fonts/Dosage*"] },
   "routes": [{ "pattern": "bm-1.caffo.cc", "custom_domain": true }]
 }

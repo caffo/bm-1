@@ -127,8 +127,10 @@ emulator) and commits it. A failing test stops it. `tools/release.sh X.Y --publi
 pushes the branch, tags the commit the files were built at as `vX.Y` and makes the GitHub release from
 them. A version with a suffix (`0.1-beta`) is a prerelease. The site is a Cloudflare Worker of static
 files at [bm-1.caffo.cc](https://bm-1.caffo.cc/) (`wrangler.jsonc`): `tools/deploy_site.sh` publishes
-`site/`, with Dosage's web font copied in beside it from the maintainer's machine. The pages name
-Dosage first and Barlow after it, so a copy of the site without the font's file is in Barlow.
+`site/`, with Dosage's web fonts copied in beside it from the maintainer's machine. The pages name
+Dosage first and Barlow after it, so a copy of the site without the fonts' files is in Barlow. The
+Worker's script (`tools/site_worker.js`) runs only for those files: it gives a font to the site's own
+pages and answers 403 to a request for the file by its address.
 
 ### The render load, without an FM-1
 
